@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Job Dhundo | Your Autonomous AI Career Agent</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#7bd0ff",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#dae2fd",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "surface-container-high": "#e7e7f3",
+                    "secondary": "#565e74",
+                    "on-secondary-container": "#5c647a",
+                    "tertiary": "#005b7c",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "primary": "#004ac6",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#00759f",
+                    "outline-variant": "#c3c6d7",
+                    "on-background": "#191b23",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "on-surface": "#191b23",
+                    "surface-container": "#ededf9",
+                    "surface-container-low": "#f3f3fe",
+                    "primary-container": "#2563eb",
+                    "on-tertiary-fixed": "#001e2c",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "surface-container-highest": "#e1e2ed",
+                    "secondary-fixed": "#dae2fd",
+                    "outline": "#737686",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#e1e2ed",
+                    "on-secondary-fixed": "#131b2e",
+                    "background": "#faf8ff",
+                    "inverse-on-surface": "#f0f0fb",
+                    "surface-dim": "#d9d9e5",
+                    "on-tertiary-container": "#e1f2ff",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#004c69",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-primary-fixed": "#00174b",
+                    "surface-tint": "#0053db",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-bright": "#faf8ff",
+                    "on-primary-container": "#eeefff",
+                    "inverse-primary": "#b4c5ff",
+                    "on-surface-variant": "#434655",
+                    "surface": "#faf8ff",
+                    "tertiary-fixed": "#c4e7ff",
+                    "inverse-surface": "#2e3039"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "xs": "4px",
+                    "2xl": "64px",
+                    "xl": "40px",
+                    "md": "16px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "lg": "24px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "mono-label": ["JetBrains Mono"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "mono-label": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .ai-gradient {
+            background: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<nav class="sticky top-0 z-40 flex justify-between items-center w-full px-lg py-sm max-w-container-max mx-auto shadow-sm bg-surface">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">Job Dhundo</span>
+</div>
+<div class="hidden md:flex gap-xl items-center">
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Solutions</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Enterprise</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Pricing</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="hidden md:flex px-md py-sm font-label-md text-label-md text-on-surface hover:bg-surface-container-highest rounded-lg transition-all">Sign In</button>
+<button class="px-lg py-sm ai-gradient text-white rounded-lg font-label-md text-label-md shadow-md active:scale-95 transition-all">Get Started</button>
+<div class="md:hidden flex items-center">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-2xl pb-xl px-lg overflow-hidden">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row items-center gap-2xl">
+<div class="flex-1 space-y-md z-10">
+<div class="inline-flex items-center gap-xs px-md py-xs bg-secondary-container text-on-secondary-container rounded-full text-label-md font-label-md">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">spark</span>
+                        Next-Gen Career Automation
+                    </div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface leading-tight">
+                        Your Autonomous <span class="text-primary">AI Career Agent.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        Automate your job search from discovery to offer. Resume analysis, job matching, and interview coaching in one platform.
+                    </p>
+<div class="flex flex-wrap gap-md pt-md">
+<button class="px-2xl py-md ai-gradient text-white rounded-lg font-headline-sm text-headline-sm shadow-xl hover:shadow-2xl active:scale-95 transition-all">Hire Your Agent</button>
+<button class="px-2xl py-md bg-white border border-outline-variant text-on-surface rounded-lg font-headline-sm text-headline-sm hover:bg-surface-container-low transition-all">Watch Demo</button>
+</div>
+<div class="flex items-center gap-sm pt-md text-on-surface-variant">
+<div class="flex -space-x-2">
+<img class="w-10 h-10 rounded-full border-2 border-white object-cover" data-alt="Close-up portrait of a diverse professional woman smiling confidently in a modern office environment. The lighting is soft and natural, emphasizing a bright and clean corporate aesthetic. She represents the success and professional empowerment that the AI career platform provides to its users." src="https://lh3.googleusercontent.com/aida/AP1WRLsWS8tp6Q805RVRGX2UYqlCEvg2d2JKC699DV1btI60YYuyJA6Q3hdFDanpaePeBFrL6VoilDOyrnAoS94YV2KM_5cXzS5n0niSWu7J47CgfXyiN5Tf_GuZKB6HnR597J-VMA0ttDg6oDrlHXKHwP9U3uMUiN5ZoqcFKLoYEVz-g5avlUfEEMi_ztCHnv7ttEll3TgdDAefq7SajNYo9TdHDETmzDms3E3E-sRH2Fhn92iWB1iLXYFEzlgO"/>
+<img class="w-10 h-10 rounded-full border-2 border-white object-cover" data-alt="A focused young male professional wearing a light blue dress shirt, looking directly at the camera with a neutral, determined expression. The background is a blurred high-end minimalist co-working space with cool blue tones and sleek architectural lines, mirroring the platform's intelligent and efficient design language." src="https://lh3.googleusercontent.com/aida/AP1WRLt337LGU-UdDdrj6a0YW6DTb9xiNJdm9WBK34Ku9gfTb4tlSvkL92JHvitK7iG2e9GiYFt9Lxz2AtmPoRhLkTCLtM3jU1XQ0qxDV7aMMtXTEF86ctvOBjy93wsqLLrx37RnGGmRIs_QIJ0nlQFV6FGVjfGeYzRhRNcwThzKnQmL-tNFxvoQPNw_3HYIbPCFfCL-tepdQI3BDZuQ1S_wl9AzlvnoAi0HZn96cOS_BcK2r6AAMHv04df-s6Q"/>
+<img class="w-10 h-10 rounded-full border-2 border-white object-cover" data-alt="Profile of a joyful professional woman in a bright, white-walled studio. She is laughing slightly, conveying ease and career satisfaction. The image is captured with high-key lighting to match the light-mode UI theme, projecting an atmosphere of effortless capability and professional success." src="https://lh3.googleusercontent.com/aida/AP1WRLuhXLZeDU43IJBppmaE08gUYZg-PYzxxIJpvHWUAr3-vVAlhDVLnYvt6N3_UWqj3qoWKSgj7-xwm8m1ErpDfUouDzPqgsAE8ETgkBF0cW2sV-acVb1QqR82bAHTmpFcFOruaEI9iw4HB0bXTwvsLQtYunN0DPbiJlMYDfCwS0Uoj2xWJ5l5fATWbl-I_MnBm_o7leMo6Sl-i6_KMilwoGBR-EQLYpO3Q6NyWgAawuGcHXAU-oMtyHONJG4"/>
+</div>
+<p class="text-body-sm font-body-sm"><span class="font-bold">4,000+</span> professionals placed this month</p>
+</div>
+</div>
+<!-- Hero Image / Agent Visualization -->
+<div class="flex-1 relative">
+<div class="relative z-10 glass-card rounded-2xl shadow-2xl p-sm border border-outline-variant">
+<img class="w-full rounded-xl shadow-inner object-cover" data-alt="A high-fidelity screenshot of a sleek AI dashboard showing career progress data visualizations, including a clean 12-column grid and minimalist charts in shades of primary blue and light slate. The interface displays stylized job match percentages and a resume optimization score, reflecting a professional, intelligent, and institutional-grade reliability." src="https://lh3.googleusercontent.com/aida/AP1WRLu9PIyDE4we8UljFvEqqaxB01k_D_pflfMfSf9cwJEoFU82jwyh66WglFfxMlaau5-OqgJTS3L1fKk9s2Pre-FjsGWs0FxWCYpgm3tyf5qOs-qIHGBN7jrfy5zRGhV6Wi5Y3Fv13gR9Nw0QqS44aPIcHdK8gbVfk_PNFusCuLoY3Pv_WW0EEKzULqz9CcxrHYibjL9zfzB_xleUuVVyfg-5wu2Z4jUMnQ_lbFMQ4Kj-VlMb31ldDWl43lQ"/>
+</div>
+<!-- Floating elements -->
+<div class="absolute -top-8 -right-8 glass-card p-md rounded-xl shadow-lg z-20 flex items-center gap-sm animate-bounce duration-[3000ms]">
+<div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Job Match Found</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Senior Product Designer (98%)</p>
+</div>
+</div>
+<!-- Decorative background glow -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[140%] bg-primary/5 rounded-full blur-3xl -z-10"></div>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-2xl px-lg bg-surface-container-low">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-xl space-y-sm">
+<h2 class="font-headline-md text-headline-md text-primary">Intelligent Automation</h2>
+<p class="font-display-lg-mobile text-display-lg-mobile text-on-surface max-w-2xl mx-auto">Everything you need to land your next big role.</p>
+</div>
+<div class="bento-grid">
+<!-- Feature 1: Big -->
+<div class="col-span-12 md:col-span-8 bg-white p-lg rounded-2xl shadow-sm border border-outline-variant group hover:shadow-md transition-all">
+<div class="flex flex-col md:flex-row gap-lg">
+<div class="flex-1 space-y-md">
+<div class="w-12 h-12 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white">psychology</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm">Resume Studio &amp; Optimization</h3>
+<p class="text-on-surface-variant">Our AI doesn't just scan; it transforms. It analyzes job descriptions and reconstructs your profile to pass high-stakes recruiter ATS filters with surgical precision.</p>
+<ul class="space-y-xs">
+<li class="flex items-center gap-xs text-body-sm"><span class="material-symbols-outlined text-primary text-[18px]">done</span> Dynamic Keyword Injection</li>
+<li class="flex items-center gap-xs text-body-sm"><span class="material-symbols-outlined text-primary text-[18px]">done</span> Quantitative Achievement Highlighting</li>
+</ul>
+</div>
+<div class="flex-1 bg-surface-container rounded-xl overflow-hidden min-h-[200px]">
+<img class="w-full h-full object-cover" data-alt="A professional-looking digital interface showcasing a resume being edited by an AI assistant. The screen features a split view with a clean document on the left and a sidebar of real-time AI suggestions and data-driven improvements on the right. The color palette is composed of serene blues and whites, echoing a focused productivity environment." src="https://lh3.googleusercontent.com/aida/AP1WRLtQR1aRqTj5JM-11M3tkF5kaxnGEFINYwkw5BbHsPhK6zGW5clatZFTLkV9uH05Gt77dOQ364dN3rPUC-ckD5bHD6bPCaZNETvK3QXetK_v72hVIeAyG4PK2b_tTljaDV6ZTqWOdi_R4lciTypcBBEvNl3UYmnJqg6L3lTXqyZNyiXjWcAXdPpXPotUWMmM1TFCUGaVL99gzDyEpJP3W77U0n6MAyTMCoZGRaQTFXsqy2d-1oSwT59MVRQ"/>
+</div>
+</div>
+</div>
+<!-- Feature 2: Small -->
+<div class="col-span-12 md:col-span-4 bg-white p-lg rounded-2xl shadow-sm border border-outline-variant flex flex-col justify-between hover:shadow-md transition-all">
+<div class="space-y-md">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">query_stats</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm">Market Analysis</h3>
+<p class="text-body-sm text-on-surface-variant">Real-time salary benchmarking and skill gap analysis to ensure you're always negotiating from a position of power.</p>
+</div>
+<div class="pt-md border-t border-outline-variant mt-md">
+<div class="flex justify-between items-center">
+<span class="text-label-md font-label-md text-primary">Try Now</span>
+<span class="material-symbols-outlined text-primary">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Feature 3: Small -->
+<div class="col-span-12 md:col-span-4 bg-white p-lg rounded-2xl shadow-sm border border-outline-variant flex flex-col justify-between hover:shadow-md transition-all">
+<div class="space-y-md">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">assignment_turned_in</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm">Auto-Applier</h3>
+<p class="text-body-sm text-on-surface-variant">Let your AI agent handle the tedious forms. It fills applications and sends custom cover letters while you sleep.</p>
+</div>
+<div class="pt-md border-t border-outline-variant mt-md">
+<div class="flex justify-between items-center">
+<span class="text-label-md font-label-md text-primary">Learn More</span>
+<span class="material-symbols-outlined text-primary">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Feature 4: Big -->
+<div class="col-span-12 md:col-span-8 bg-inverse-surface text-inverse-on-surface p-lg rounded-2xl shadow-lg group hover:scale-[1.01] transition-transform overflow-hidden relative">
+<div class="relative z-10 flex flex-col md:flex-row gap-lg items-center">
+<div class="flex-1 space-y-md">
+<div class="inline-block px-md py-xs bg-primary-container rounded-full text-label-md font-label-md">LIVE COACHING</div>
+<h3 class="font-headline-md text-headline-md">AI Interview Coach</h3>
+<p class="text-outline-variant">Practice with our conversational AI that mimics real interviewers from top tech firms. Get instant feedback on your tone, content, and delivery.</p>
+<button class="px-lg py-sm bg-primary text-white rounded-lg font-label-md text-label-md shadow-md active:scale-95 transition-all">Start Mock Interview</button>
+</div>
+<div class="flex-1">
+<div class="bg-surface-variant/10 rounded-xl p-md border border-white/10 backdrop-blur-sm">
+<div class="flex items-center gap-md mb-md">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-[12px] font-bold">JD</div>
+<div class="flex-1 h-2 bg-white/20 rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-primary"></div>
+</div>
+</div>
+<p class="font-mono-label text-mono-label text-white/80">"Tell me about a time you handled conflict in a cross-functional team..."</p>
+</div>
+</div>
+</div>
+<!-- Background glow effect -->
+<div class="absolute bottom-0 right-0 w-64 h-64 bg-primary/20 blur-[100px] -z-0"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Overview / AI Agent Demo Screenshots -->
+<section class="py-2xl px-lg">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2xl items-center">
+<div>
+<img class="w-full rounded-2xl shadow-xl border border-outline-variant" data-alt="A modern collaborative workspace with two professional colleagues reviewing an AI-driven project management tool on a large high-resolution monitor. The environment is clean, bright, and professional, featuring ergonomic furniture and soft ambient lighting that highlights the institutional-grade reliability and precision of the software being used." src="https://lh3.googleusercontent.com/aida/AP1WRLuFZru_AT6cQJLFPZROuC5fPldjOV50ZxMuRLZ53gXCP_o2vgITbKgqoDuki9w76wy-OnUbYNp_TGKZ3mUhkWcZ-zOPQMzy9tCK9OTepIa29t1wiZgPfy6Iclo4xnFKv7gVeTv48xBlcMWi8X8honAatTiXys4Ba55lrJWcn-YtZ9NRPCvMTV5p4GaPvZZo6HVgDLHleLcADskb_ecAstuAVri8cRO0lLTvXYp08UMaoDoziUnoAt2_6RI"/>
+</div>
+<div class="space-y-lg">
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-on-surface">Designed for Professionals, <span class="text-primary">Approved by Recruiters.</span></h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                            Job Dhundo bridges the gap between candidates and hiring managers. Our platform ensures your applications are high-signal, relevant, and perfectly formatted for the modern hiring stack.
+                        </p>
+<div class="space-y-md">
+<div class="flex items-start gap-md p-md hover:bg-surface-container rounded-xl transition-all">
+<div class="p-sm bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm">Recruiter-Verified Templates</h4>
+<p class="text-body-sm text-on-surface-variant">Layouts designed by top HR leads to ensure maximum readability and impact.</p>
+</div>
+</div>
+<div class="flex items-start gap-md p-md hover:bg-surface-container rounded-xl transition-all">
+<div class="p-sm bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">hub</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm">End-to-End Pipeline</h4>
+<p class="text-body-sm text-on-surface-variant">From the first search to the final contract signature, we manage every touchpoint.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-2xl px-lg bg-primary">
+<div class="max-w-4xl mx-auto text-center space-y-lg text-on-primary">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg">Stop searching. <br/>Start landing.</h2>
+<p class="font-body-lg text-body-lg text-primary-fixed opacity-90 max-w-2xl mx-auto">
+                    Join thousands of professionals who have secured their dream roles at companies like Google, Meta, and Stripe using Job Dhundo's autonomous agent.
+                </p>
+<div class="flex flex-col sm:flex-row justify-center gap-md pt-md">
+<button class="px-2xl py-md bg-white text-primary rounded-lg font-headline-sm text-headline-sm shadow-xl hover:bg-surface-container-lowest active:scale-95 transition-all">Get Started for Free</button>
+<button class="px-2xl py-md border border-white/30 text-white rounded-lg font-headline-sm text-headline-sm hover:bg-white/10 transition-all">Schedule a Demo</button>
+</div>
+<p class="text-label-md font-label-md text-primary-fixed/70 uppercase tracking-widest pt-lg">No Credit Card Required • 14-Day Free Trial</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-high py-xl px-lg">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between gap-xl pb-xl border-b border-outline-variant">
+<div class="max-w-xs space-y-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">Job Dhundo</span>
+<p class="text-body-sm text-on-surface-variant">The world's first autonomous career agent powered by advanced transformer models and human career expertise.</p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-xl">
+<div class="space-y-sm">
+<h5 class="font-label-md text-label-md text-on-surface">Platform</h5>
+<ul class="space-y-xs text-body-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Job Search</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Resume Studio</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Interview Coach</a></li>
+</ul>
+</div>
+<div class="space-y-sm">
+<h5 class="font-label-md text-label-md text-on-surface">Company</h5>
+<ul class="space-y-xs text-body-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Privacy</a></li>
+</ul>
+</div>
+<div class="space-y-sm">
+<h5 class="font-label-md text-label-md text-on-surface">Support</h5>
+<ul class="space-y-xs text-body-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Help Center</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Community</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center pt-md gap-md text-body-sm text-on-surface-variant">
+<p>© 2024 Job Dhundo AI. All rights reserved.</p>
+<div class="flex gap-md">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">language</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">share</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">mail</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and subtle effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.hover\\:shadow-md');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-4px)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-surface: #faf8ff;
+    --color-surface-dim: #d9d9e5;
+    --color-surface-bright: #faf8ff;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #f3f3fe;
+    --color-surface-container: #ededf9;
+    --color-surface-container-high: #e7e7f3;
+    --color-surface-container-highest: #e1e2ed;
+    --color-on-surface: #191b23;
+    --color-on-surface-variant: #434655;
+    --color-inverse-surface: #2e3039;
+    --color-inverse-on-surface: #f0f0fb;
+    
+    --color-outline: #737686;
+    --color-outline-variant: #c3c6d7;
+    
+    --color-primary: #004ac6;
+    --color-on-primary: #ffffff;
+    --color-primary-container: #2563eb;
+    --color-on-primary-container: #eeefff;
+    --color-inverse-primary: #b4c5ff;
+    --color-primary-fixed: #dbe1ff;
+    --color-primary-fixed-dim: #b4c5ff;
+    --color-on-primary-fixed: #00174b;
+    --color-on-primary-fixed-variant: #003ea8;
+    
+    --color-secondary: #565e74;
+    --color-on-secondary: #ffffff;
+    --color-secondary-container: #dae2fd;
+    --color-on-secondary-container: #5c647a;
+    --color-secondary-fixed: #dae2fd;
+    --color-secondary-fixed-dim: #bec6e0;
+    --color-on-secondary-fixed: #131b2e;
+    --color-on-secondary-fixed-variant: #3f465c;
+    
+    --color-tertiary: #005b7c;
+    --color-on-tertiary: #ffffff;
+    --color-tertiary-container: #00759f;
+    --color-on-tertiary-container: #e1f2ff;
+    --color-tertiary-fixed: #c4e7ff;
+    --color-tertiary-fixed-dim: #7bd0ff;
+    --color-on-tertiary-fixed: #001e2c;
+    --color-on-tertiary-fixed-variant: #004c69;
+    
+    --color-error: #ba1a1a;
+    --color-on-error: #ffffff;
+    --color-error-container: #ffdad6;
+    --color-on-error-container: #93000a;
+    
+    --color-background: #faf8ff;
+    --color-on-background: #191b23;
+    --color-surface-variant: #e1e2ed;
+    --color-surface-tint: #0053db;
+  }
+
+  .dark {
+    --color-surface: #11131a;
+    --color-surface-dim: #11131a;
+    --color-surface-bright: #373941;
+    --color-surface-container-lowest: #0c0e14;
+    --color-surface-container-low: #191b23;
+    --color-surface-container: #1d1f27;
+    --color-surface-container-high: #282a32;
+    --color-surface-container-highest: #33353d;
+    --color-on-surface: #e1e2ed;
+    --color-on-surface-variant: #c3c6d7;
+    --color-inverse-surface: #e1e2ed;
+    --color-inverse-on-surface: #2e3039;
+    
+    --color-outline: #8d90a0;
+    --color-outline-variant: #434655;
+    
+    --color-primary: #b4c5ff;
+    --color-on-primary: #002978;
+    --color-primary-container: #003ea8;
+    --color-on-primary-container: #dbe1ff;
+    --color-inverse-primary: #004ac6;
+    
+    --color-secondary: #bec6e0;
+    --color-on-secondary: #283044;
+    --color-secondary-container: #3f465c;
+    --color-on-secondary-container: #dae2fd;
+    
+    --color-tertiary: #7bd0ff;
+    --color-on-tertiary: #00344a;
+    --color-tertiary-container: #004c69;
+    --color-on-tertiary-container: #c4e7ff;
+    
+    --color-error: #ffb4ab;
+    --color-on-error: #690005;
+    --color-error-container: #93000a;
+    --color-on-error-container: #ffdad6;
+    
+    --color-background: #11131a;
+    --color-on-background: #e1e2ed;
+    --color-surface-variant: #434655;
+    --color-surface-tint: #b4c5ff;
+  }
+}
+
+/* ==========================================
+   Job Dhundo - Global Styles
+   ========================================== */
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Material Symbols Default Config */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-outline-variant);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-outline);
+}
+
+/* ==========================================
+   Utilities
+   ========================================== */
+@layer components {
+  /* AI Glow */
+  .ai-glow {
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+  }
+  .dark .ai-glow {
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
+  }
+}
+
+/* ==========================================
+   Kanban Board Styles
+   ========================================== */
+.kanban-board {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  min-height: 500px;
+}
+
+.kanban-column {
+  min-width: 320px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.kanban-column-body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  min-height: 200px;
+}
+
+/* ==========================================
+   Input Styles
+   ========================================== */
+input, textarea, select {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  color: var(--color-on-surface);
+  transition: all 0.2rem;
+}
+
+input::placeholder, textarea::placeholder, select::placeholder {
+  color: var(--color-outline);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+input:hover, textarea:hover, select:hover {
+  border-color: var(--color-outline);
+}
+
+/* ==========================================
+   Selection Color
+   ========================================== */
+::selection {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+/* ==========================================
+   Focus Visible
+   ========================================== */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

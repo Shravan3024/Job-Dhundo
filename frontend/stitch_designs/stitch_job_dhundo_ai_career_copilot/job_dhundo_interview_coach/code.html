@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Job Dhundo - AI Interview Coach</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .ai-glow {
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.5; }
+            50% { transform: scale(1.05); opacity: 0.3; }
+            100% { transform: scale(0.95); opacity: 0.5; }
+        }
+        .animate-pulse-ring {
+            animation: pulse-ring 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#7bd0ff",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#dae2fd",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-container-high": "#e7e7f3",
+                        "secondary": "#565e74",
+                        "on-secondary-container": "#5c647a",
+                        "tertiary": "#005b7c",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "primary": "#004ac6",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#00759f",
+                        "outline-variant": "#c3c6d7",
+                        "on-background": "#191b23",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-surface": "#191b23",
+                        "surface-container": "#ededf9",
+                        "surface-container-low": "#f3f3fe",
+                        "primary-container": "#2563eb",
+                        "on-tertiary-fixed": "#001e2c",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "surface-container-highest": "#e1e2ed",
+                        "secondary-fixed": "#dae2fd",
+                        "outline": "#737686",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e1e2ed",
+                        "on-secondary-fixed": "#131b2e",
+                        "background": "#faf8ff",
+                        "inverse-on-surface": "#f0f0fb",
+                        "surface-dim": "#d9d9e5",
+                        "on-tertiary-container": "#e1f2ff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed": "#00174b",
+                        "surface-tint": "#0053db",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-bright": "#faf8ff",
+                        "on-primary-container": "#eeefff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-surface-variant": "#434655",
+                        "surface": "#faf8ff",
+                        "tertiary-fixed": "#c4e7ff",
+                        "inverse-surface": "#2e3039"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.8px",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xs": "4px",
+                        "2xl": "64px",
+                        "xl": "40px",
+                        "md": "16px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "mono-label": ["JetBrains Mono"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "mono-label": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- Top Navigation Bar -->
+<nav class="sticky top-0 z-40 flex justify-between items-center w-full px-lg py-sm max-w-container-max mx-auto shadow-sm bg-surface">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">Job Dhundo</span>
+<div class="hidden md:flex gap-lg ml-xl">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Job Search</a>
+<a class="text-primary font-bold border-b-2 border-primary font-body-md" href="#">Interview Coach</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all active:scale-95" data-icon="sparkles">sparkles</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all active:scale-95" data-icon="notifications">notifications</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLukJDdaDT3P5uBL3pQi6IQejCniDrEirblYagu2hdxWXjb2VRYk2OgLvrnwO66ISOgW6C9DfR_Fty3OYh2LX0ynTQNlkZoO5nHCoG9fRq6QamoH0QSbHAPmEd83I8k8G5ok6U7DsGltUneqLvLIxGtf0vuJMOPHlwE8sNfFttasaukSPxkcHkkUXu4zRPPh4vaYVwdUR-A-SJ6fmReff2VMOBC2GXeKyzUfHjncHmx4r5QSb_wuiDF_264"/>
+</div>
+</div>
+</nav>
+<div class="flex max-w-container-max mx-auto min-h-[calc(100vh-64px)]">
+<!-- Side Navigation Bar (Desktop) -->
+<aside class="hidden lg:flex flex-col h-auto w-64 p-md gap-sm border-r border-outline-variant bg-surface-container">
+<div class="mb-lg px-sm">
+<div class="flex items-center gap-sm">
+<div class="p-xs bg-primary-container rounded-lg">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="psychology">psychology</span>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm font-black text-primary leading-tight">Job Dhundo</p>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">AI Career Agent</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-md">Job Search</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-label-md">Resume Studio</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span class="font-label-md">Tracker</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-md">Interview Coach</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span class="font-label-md">Skill Gap</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-xs border-t border-outline-variant pt-md">
+<div class="p-md mb-md rounded-xl bg-gradient-to-br from-primary to-tertiary-container text-on-primary shadow-lg">
+<p class="font-label-md font-bold mb-xs">Go Unlimited</p>
+<p class="text-[10px] opacity-90 mb-md">Get unlimited AI mock interviews and deep analysis.</p>
+<button class="w-full py-sm bg-white text-primary font-bold rounded-lg text-xs hover:bg-opacity-90 transition-all">Upgrade to Pro</button>
+</div>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-error hover:bg-error-container rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-lg md:p-xl overflow-y-auto">
+<!-- Header & Session Info -->
+<header class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<span class="px-sm py-[2px] bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded uppercase tracking-wider">Active Session</span>
+<span class="text-on-surface-variant text-xs">• Senior Product Manager Role</span>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight">AI Practice Room</h1>
+</div>
+<div class="flex items-center gap-sm">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-container-highest overflow-hidden">
+<img alt="AI Coach Avatar" src="https://lh3.googleusercontent.com/aida/AP1WRLsODdA6CWwucU5OSSw9IM9O2YKzmjqNkrkDs3Aajc76fi59pPfM02eKfCdHNP0J3Ru6fyke6zgDPOguNoIprkzkJOpjGB_BqtOzoI858f-RMjh5jruYuRYWhluMc53VfKIiBKGfrVZCShmEozZ5Fq8KPFzzJaMCBAoZM3In8J9ck08KYi_F9HAnL_7xjJxPAmlYCHwv2yWA9nsWa1nqrCQkKFY1TqzNEOjWT06a9PvWhg4dHThpEMPBF64c"/>
+</div>
+</div>
+<p class="text-on-surface-variant font-label-md">Coached by <span class="font-bold text-primary">Dhundo-AI</span></p>
+</div>
+</header>
+<!-- Main Layout: 12-column Grid -->
+<div class="grid grid-cols-12 gap-lg">
+<!-- Center Stage: Video & Current Question -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-lg">
+<!-- Video Practice Placeholder -->
+<div class="relative aspect-video bg-inverse-surface rounded-2xl overflow-hidden shadow-2xl group">
+<img alt="Interviewee View" class="w-full h-full object-cover opacity-50 transition-transform duration-700 group-hover:scale-105" data-alt="A focused high-angle shot of a professional candidate sitting in a brightly lit, minimalist home office. The lighting is soft and natural from a side window, emphasizing a clean corporate modern aesthetic. The candidate is looking directly at a laptop camera, conveying confidence and engagement. The background is slightly blurred with soft neutral tones, maintaining a professional and distraction-free atmosphere." src="https://lh3.googleusercontent.com/aida/AP1WRLt4S8h8XcJkdAJBFa4Nu7_ItKfa-LoORDUoIIfnq83ea1DTrIkJNkz0j9ah0RUBjBhmS5_m8cItuuPFowY9WxSnoG03iBKgPDiQUltZ4pHbSijBIBsHl6giZnKGK0cWpp-GdMDNzJC01e-BUK4IDXpDJqJglvs636NP-GUaSRyMAxm56yhBADANR7OboAYbHPZw-xurZ4szP1E4afx8wNA3aybHU0nfmmm1WKPStQCfxX_-TlgTNfUT5SCT"/>
+<!-- Overlay UI -->
+<div class="absolute inset-0 p-lg flex flex-col justify-between pointer-events-none">
+<div class="flex justify-between items-start">
+<div class="px-md py-sm glass-panel rounded-full flex items-center gap-sm border border-white/20">
+<div class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+<span class="text-xs font-bold text-on-surface uppercase tracking-widest">Rec 04:12</span>
+</div>
+<div class="p-sm glass-panel rounded-lg border border-white/20">
+<span class="material-symbols-outlined text-on-surface" data-icon="videocam">videocam</span>
+</div>
+</div>
+<div class="flex justify-center items-center gap-xl pointer-events-auto">
+<button class="w-14 h-14 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md flex items-center justify-center transition-all active:scale-90 border border-white/30">
+<span class="material-symbols-outlined text-white" data-icon="mic">mic</span>
+</button>
+<button class="w-20 h-20 rounded-full bg-error text-white flex items-center justify-center shadow-lg transition-all hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined text-[32px] fill" data-icon="stop" style="font-variation-settings: 'FILL' 1;">stop</span>
+</button>
+<button class="w-14 h-14 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md flex items-center justify-center transition-all active:scale-90 border border-white/30">
+<span class="material-symbols-outlined text-white" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+<!-- AI Coach Mini-Bubble -->
+<div class="absolute bottom-6 right-6 w-32 h-44 bg-surface rounded-xl shadow-2xl overflow-hidden border-2 border-primary ring-4 ring-primary/10">
+<img alt="AI Coach Profile" class="w-full h-24 object-cover" data-alt="A close-up portrait of a professional AI assistant avatar with a friendly and encouraging expression. The setting is a blurred tech-office with cool blue and white ambient lighting. The avatar represents a knowledgeable career coach, styled with modern corporate attire and a confident smile, creating a trustworthy and supportive atmosphere for the user." src="https://lh3.googleusercontent.com/aida/AP1WRLu9hj2hzL4CzmOiPv-BUmusqoUFszzFvJWdinCyDTSqoy8kSRV9stsd6DI0bE8fyosyXX6DDryADXFTaaeZdZxWrYLGe8JELf1A7sC_K5r_64tYGzfH_f3Ommle1AX-DZfgoPVR0L1jzn0MM4M-LhLAv_GgKI-p73HdR85i98YgFE-0B5XYj4AQmaV6dGlaAbwC4Hm-0XDH9Rgh5PwJTtwVI1AEdErFQsQehEG66s2lLnAgLqhnnLZMy83o"/>
+<div class="p-xs text-center">
+<p class="text-[10px] font-bold text-primary mb-xs">AI Coach</p>
+<div class="flex justify-center gap-[2px]">
+<div class="w-1 h-3 bg-primary rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+<div class="w-1 h-5 bg-primary rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+<div class="w-1 h-2 bg-primary rounded-full animate-bounce" style="animation-delay: 0s"></div>
+<div class="w-1 h-4 bg-primary rounded-full animate-bounce" style="animation-delay: 0.3s"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Current AI Question Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-xl shadow-sm border-l-4 border-primary ai-glow">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-primary" data-icon="forum">forum</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Current Question</h3>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant italic mb-xl leading-relaxed">
+                            "Tell me about a time you had to make a difficult product decision with incomplete data. How did you align the stakeholders and what was the outcome?"
+                        </p>
+<div class="flex flex-wrap gap-sm">
+<span class="px-md py-sm bg-surface-container-high rounded-full text-xs font-bold text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm" data-icon="star">star</span> Leadership
+                            </span>
+<span class="px-md py-sm bg-surface-container-high rounded-full text-xs font-bold text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm" data-icon="analytics">analytics</span> Data Driven
+                            </span>
+<span class="px-md py-sm bg-surface-container-high rounded-full text-xs font-bold text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm" data-icon="groups">groups</span> Stakeholder Mgmt
+                            </span>
+</div>
+</div>
+</div>
+<!-- Right Sidebar: Feedback & Stats -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-lg">
+<!-- Real-time Feedback Panel -->
+<div class="bg-surface-container-low rounded-2xl p-lg flex flex-col gap-md">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Live Insights</h3>
+<span class="material-symbols-outlined text-primary animate-spin" data-icon="sync" style="animation-duration: 3s;">sync</span>
+</div>
+<!-- Metric: Tone -->
+<div class="bg-surface p-md rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-sm">
+<p class="font-label-md text-on-surface-variant uppercase tracking-wider">Voice Tone</p>
+<span class="text-primary font-bold">Empathetic</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+</div>
+<!-- Metric: Confidence -->
+<div class="bg-surface p-md rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-sm">
+<p class="font-label-md text-on-surface-variant uppercase tracking-wider">Confidence Level</p>
+<span class="text-tertiary font-bold">High</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[92%]"></div>
+</div>
+</div>
+<!-- Key Points Extraction -->
+<div class="bg-surface p-md rounded-xl border border-outline-variant">
+<p class="font-label-md text-on-surface-variant uppercase tracking-wider mb-sm">Detected Key Points</p>
+<ul class="space-y-xs">
+<li class="flex items-center gap-sm text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-green-500 text-sm" data-icon="check_circle">check_circle</span>
+                                    STAR method identified
+                                </li>
+<li class="flex items-center gap-sm text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-green-500 text-sm" data-icon="check_circle">check_circle</span>
+                                    Quantitative impact cited
+                                </li>
+<li class="flex items-center gap-sm text-xs text-on-surface-variant opacity-50">
+<span class="material-symbols-outlined text-sm" data-icon="pending">pending</span>
+                                    Stakeholder resolution
+                                </li>
+</ul>
+</div>
+</div>
+<!-- Performance Scorecard (Session Preview) -->
+<div class="bg-primary text-on-primary rounded-2xl p-lg shadow-xl relative overflow-hidden">
+<!-- Decorative background element -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+<h3 class="font-headline-sm text-headline-sm mb-lg relative z-10">Session Progress</h3>
+<div class="flex items-baseline gap-xs mb-sm relative z-10">
+<span class="text-4xl font-black">74</span>
+<span class="text-xl opacity-80">/ 100</span>
+</div>
+<p class="text-xs font-label-md opacity-90 mb-xl uppercase tracking-widest">Est. Performance Score</p>
+<div class="space-y-md relative z-10">
+<div class="bg-white/10 p-sm rounded-lg">
+<div class="flex items-center gap-sm mb-xs">
+<span class="material-symbols-outlined text-sm" data-icon="lightbulb">lightbulb</span>
+<p class="text-[10px] font-bold uppercase tracking-wider">Coach Suggestion</p>
+</div>
+<p class="text-xs italic leading-tight">"Try to reduce filler words like 'um' and 'actually' when describing technical hurdles."</p>
+</div>
+</div>
+<button class="w-full mt-xl py-md bg-white text-primary font-bold rounded-xl hover:bg-surface-bright transition-all active:scale-95 shadow-lg flex items-center justify-center gap-sm">
+                            Finish &amp; Get Full Analysis
+                            <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- AI Coach Controls -->
+<div class="bg-surface-container-highest rounded-2xl p-lg flex flex-col gap-sm">
+<button class="w-full flex items-center justify-between p-md bg-surface rounded-xl border border-outline-variant hover:border-primary transition-all text-left">
+<div>
+<p class="font-label-md font-bold text-on-surface">Switch Persona</p>
+<p class="text-[10px] text-on-surface-variant">Currently: Encouraging Coach</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-md bg-surface rounded-xl border border-outline-variant hover:border-primary transition-all text-left">
+<div>
+<p class="font-label-md font-bold text-on-surface">Difficulty Mode</p>
+<p class="text-[10px] text-on-surface-variant">Currently: Intermediate</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings_input_component">settings_input_component</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Responsive FAB (Mobile) -->
+<button class="fixed bottom-6 right-6 lg:hidden w-14 h-14 rounded-full bg-primary text-white shadow-2xl flex items-center justify-center active:scale-90 transition-all z-50">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+</button>
+<script>
+        // Simple micro-interaction for the voice visualizer effect
+        const visualizerItems = document.querySelectorAll('.animate-bounce');
+        visualizerItems.forEach((item, index) => {
+            item.style.animationDuration = (0.5 + Math.random()) + 's';
+        });
+
+        // Dark mode toggle simulation (if needed)
+        // document.documentElement.classList.add('dark'); 
+    </script>
+</body></html>
