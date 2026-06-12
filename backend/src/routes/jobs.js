@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { query, validationResult } from 'express-validator';
 import Job from '../models/Job.js';
-import auth from '../middleware/auth.js';
+import auth, { authorize } from '../middleware/auth.js';
 import JobDiscoveryAgent from '../services/agents/JobDiscoveryAgent.js';
 import MatchScoringAgent from '../services/agents/MatchScoringAgent.js';
 import CandidateProfile from '../models/CandidateProfile.js';
@@ -40,7 +40,10 @@ router.get(
       // First, try to find jobs in our database
       const filter = { isActive: true };
       if (q) filter.$text = { $search: q };
-      if (location) filter.location = { $regex: location, $options: 'i' };
+      if (location) {
+        const escapedLocation = location.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        filter.location = { $regex: escapedLocation, $options: 'i' };
+      }
       if (type) filter.type = type;
       if (experienceLevel) filter.experienceLevel = experienceLevel;
 
@@ -156,7 +159,7 @@ router.get('/:id', auth, async (req, res, next) => {
 // POST /api/jobs
 // Create a job (manual entry)
 // ────────────────────────────────────────────
-router.post('/', auth, async (req, res, next) => {
+router.post('/', auth, authorize('admin'), async (req, res, next) => {
   try {
     const jobData = {
       ...req.body,
