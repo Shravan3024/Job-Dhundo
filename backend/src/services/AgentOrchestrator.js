@@ -21,15 +21,17 @@ export default class AgentOrchestrator {
   /**
    * Run a sequence of agent steps.
    *
+   * @param {string} userId The ID of the user initiating the workflow
    * @param {Array<{ name: string, agent: import('./agents/BaseAgent.js').default, input: object }>} steps
    * @returns {Promise<{ workflowId: string, status: string, steps: object[], results: object }>}
    */
-  async run(steps) {
+  async run(userId, steps) {
     const workflowId = generateWorkflowId();
 
     // Initialise workflow state
     const workflow = {
       workflowId,
+      userId,
       status: 'in_progress',
       startedAt: new Date().toISOString(),
       completedAt: null,
@@ -86,18 +88,20 @@ export default class AgentOrchestrator {
   }
 
   /**
-   * Retrieve the current state of a workflow by ID.
+   * Retrieve the current state of a workflow by ID and User ID.
    */
-  getWorkflow(workflowId) {
-    return this.workflows.get(workflowId) || null;
+  getWorkflow(workflowId, userId) {
+    const workflow = this.workflows.get(workflowId);
+    if (!workflow || String(workflow.userId) !== String(userId)) return null;
+    return workflow;
   }
 
   /**
-   * List all tracked workflows (most recent first).
+   * List all tracked workflows for a user (most recent first).
    */
-  listWorkflows() {
-    return Array.from(this.workflows.values()).sort(
-      (a, b) => new Date(b.startedAt) - new Date(a.startedAt)
-    );
+  listWorkflows(userId) {
+    return Array.from(this.workflows.values())
+      .filter((w) => String(w.userId) === String(userId))
+      .sort((a, b) => new Date(b.startedAt) - new Date(a.startedAt));
   }
 }
